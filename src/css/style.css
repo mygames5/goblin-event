@@ -1,12 +1,15 @@
 body {
     display: flex;
+    flex-direction: column; /* чтобы статистика была над полем */
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
     background-color: #f0f0f0;
+    user-select: none; /* чтобы текст не выделялся при быстрых кликах */
 }
 
+/* 1. Кастомный курсор-эмодзи (вместо файлов) */
 .game-container {
     display: grid;
     grid-template-columns: repeat(4, 100px);
@@ -15,23 +18,55 @@ body {
     background-color: #333;
     padding: 5px;
     border-radius: 5px;
+    /* Эмодзи молотка 🔨 */
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' style='font-size:30px'><text y='30'>🔨</text></svg>"), auto;
+}
+
+/* 2. Эффект удара (наклоняем молоток) */
+.game-container:active {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' style='font-size:30px'><text y='30' transform='rotate(-45 20 20)'>🔨</text></svg>"), auto;
 }
 
 .cell {
     width: 100px;
     height: 100px;
-    background-color: #8b4513; /* цвет земли/отверстия */
+    background-color: #8b4513; /* цвет земли */
     border-radius: 5px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    overflow: hidden; /* чтобы картинка не вылезала за края */
+    overflow: hidden;
 }
 
-/* стили для картинки гоблина */
+/* 3. Оформление статистики */
+.status {
+    margin-bottom: 20px; /* отступ от поля */
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    gap: 30px;
+}
+
+.score-value {
+    color: green;
+}
+
+.missed-value {
+    color: red;
+}
+
+/* 4. Гоблин */
 .goblin {
     width: 80%;
     height: 80%;
     object-fit: contain;
+    pointer-events: all;
+    transition: transform 0.1s; /* легкая анимация появления */
+}
+
+.goblin:hover {
+    transform: scale(1.1); /* чуть увеличиваем при наведении */
 }

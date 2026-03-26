@@ -1,12 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goblin Game</title>
+    <title>Goblin Game - Whack-a-Mole</title>
 </head>
 <body>
-    <div class="game-container">
+
+    <div class="status">
+        <div class="status-item">
+            Убито гоблинов: <span id="dead-count" class="score-value">0</span>
         </div>
+        <div class="status-item">
+            Промахов: <span id="lost-count" class="missed-value">0</span> / 5
+        </div>
+    </div>
+
+    <div class="game-container" id="game-container">
+    </div>
+
 </body>
 </html>
